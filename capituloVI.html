@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>LEI DE BASES DA FUNÇÃO PÚBLICA ---CAPÍTULO VI--- Regime de Carreiras, Ingresso, Acesso e Progressão</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Regime de Carreiras, Ingresso, Acesso e Progressão</h5>
+                <a href="deontologia.html" class="btn btn-gold btn-sm">
+                    Resumo da Pauta Deontológica
+                </a>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Regime de Carreiras, Ingresso, Acesso e Progressão</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+            </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+                {
+                    text: "O exercício de funções públicas é, em regra, assegurado por qual regime?",
+                    options: [
+
+                        "Regime de carreiras.",
+                        "Regime de contratos temporários.",
+                        "Regime de substituição provisória.",
+                        "Regime de mobilidade interna sem concurso."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "As funções que correspondem às necessidades permanentes dos serviços devem ser desempenhadas por:",
+                    options: [
+                        "Pessoal contratado temporariamente.",
+                        "Qualquer funcionário externo sem vínculo.",
+                        "Funcionários interinos ou substitutos.",
+                        "Pessoal em regime de carreiras."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "O desempenho de funções que não correspondam a necessidades permanentes pode ser assegurado por:",
+                    options: [
+                        "Funcionários em regime de carreiras apenas.",
+                        "Pessoal admitido por contrato de trabalho público.",
+                        "Qualquer cidadão sem vínculo com a Função Pública.",
+                        "Exclusivamente por funcionários internos com provimento definitivo."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "A criação de carreiras não previstas ou a reestruturação de carreiras existentes deve ser acompanhada de:",
+                    options: [
+                        "Apenas a designação de cargos e salários.",
+                        "Descrição dos conteúdos funcionais e requisitos exigíveis.",
+                        "Autorização verbal do órgão superior.",
+                        "Apenas relatório financeiro do órgão."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Os diplomas legais que concretizam a criação ou reestruturação de carreiras só podem ser aprovados se forem acompanhados de:",
+                    options: [
+                        "Estudo justificativo fundamentado em análise de funções.",
+                        "Relatório de avaliação de desempenho individual dos funcionários.",
+                        "Parecer do superior hierárquico sem necessidade de fundamentação.",
+                        "Documentos administrativos internos sem estudo técnico."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O ingresso em qualquer carreira na Função Pública ocorre em qual categoria?",
+                    options: [
+                        "Na categoria mais alta da carreira.",
+                        "Na categoria intermediária, conforme avaliação do órgão.",
+                        "Na categoria mais baixa, observados os requisitos legais.",
+                        "Qualquer categoria escolhida pelo candidato."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "O acesso às categorias superiores dentro de uma carreira ocorre por:",
+                    options: [
+                        "Promoção, observando vaga, períodos mínimos e concurso de acesso.",
+                        "Escolha direta do órgão superior, sem concurso.",
+                        "Transferência automática entre órgãos públicos.",
+                        "Substituição temporária do titular do cargo."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "A progressão na Função Pública ocorre por:",
+                    options: [
+                        "Mudança de categoria para uma superior automaticamente.",
+                        "Mudança de escalão dentro da mesma categoria.",
+                        "Promoção para outro órgão sem concurso.",
+                        "Acumulação de funções em diferentes escalões."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "O número de escalões, módulos de tempo e mérito necessário para a progressão são definidos por:",
+                    options: [
+                        "Decisão do superior imediato sem regulamentação.",
+                        "Escolha do próprio funcionário.",
+                        "Concurso público externo obrigatório.",
+                        "Ato normativo específico."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Os quadros de pessoal na Função Pública devem ser agrupados em quais categorias?",
+                    options: [
+                        "Direção e chefia, técnico superior, técnico, técnico médio, administrativo e auxiliar.",
+                        "Técnico superior, técnico médio, administrativo e auxiliar apenas.",
+                        "Direção, chefia e estagiários sem outras categorias.",
+                        "Apenas técnicos e administrativos, sem categorias superiores."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "No caso de carreiras de regime especial, o agrupamento de pessoal:",
+                    options: [
+                        "Não precisa seguir critérios específicos.",
+                        "Deve seguir exatamente o modelo das carreiras comuns.",
+                        "Pode ser adaptado conforme necessário.",
+                        "Depende de autorização individual do superior."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Os quadros de pessoal devem ser estruturados considerando:",
+                    options: [
+                        "A quantidade de funcionários desejada pelo órgão.",
+                        "As necessidades permanentes dos serviços e limites das categorias.",
+                        "Somente os cargos de direção e chefia.",
+                        "Exclusivamente a categoria técnica superior."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "O quadro de pessoal comum ou de carreira de regime geral é aplicado quando:",
+                    options: [
+                        "As categorias podem ser integradas em qualquer órgão da Administração Pública.",
+                        "Exige-se especialização específica de um único órgão.",
+                        "O elenco de lugares é destinado a cargos políticos.",
+                        "As funções são temporárias e não se repetem em outros órgãos."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O quadro de regime especial é aplicado quando:",
+                    options: [
+                        "As categorias ou cargos podem ser integrados em qualquer órgão.",
+                        "O pessoal é contratado por prazo inferior a seis meses.",
+                        "As funções são administrativas e repetitivas em todos os órgãos.",
+                        "Há exigência de especialização que interessa a um órgão específico."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "O quadro temporário destina-se a:",
+                    options: [
+                        "Categorias permanentes de qualquer órgão da Administração Pública.",
+                        "Pessoal técnico superior em regime de carreira.",
+                        "Cargos de direção, consultoria ou apoio administrativo a titulares de cargos políticos.",
+                        "Funcionários interinos sem vínculo com órgãos políticos."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Os órgãos e serviços públicos com pessoal em carreiras de regime geral e especial devem elaborar:",
+                    options: [
+                        "Quadros separados para regime geral e regime especial.",
+                        "Apenas um quadro de pessoal comum para todos.",
+                        "Um único quadro sem distinção de carreira.",
+                        "Quadros apenas para cargos de chefia."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O quadro temporário destina-se a qual tipo de pessoal?",
+                    options: [
+                        "Funcionários permanentes de qualquer órgão.",
+                        "Pessoal em comissão para consultoria ou apoio a cargos políticos.",
+                        "Funcionários interinos sem vínculo político.",
+                        "Pessoal técnico de carreira sem funções políticas."
+                    ],
+                    correct: 1
+                }
+
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>LEI DE BASES DA FUNÇÃO PÚBLICA ---CAPÍTULO XII--- Regime Disciplinar dos Funcionários Públicos</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Regime Disciplinar dos Funcionários Públicos</h5>
+                <a href="deontologia.html" class="btn btn-gold btn-sm">
+                    Resumo da Pauta Deontológica
+                </a>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Regime Disciplinar dos Funcionários Públicos</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+            </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+
+                {
+                    text: "Facto voluntário praticado pelo funcionário ou trabalhador com violação de qualquer dos deveres correspondentes à função que exerce e é punível, quer consista em ação quer em omissão, independentemente de ter produzido resultado perturbador para o serviço.",
+                    options: [
+                        "Infração disciplinar", "Participação", "Infração", "Crime"],
+                    correct: 0
+                },
+                {
+                    text: "Uma das medidas disciplinares aplicáveis a funcionários públicos é:",
+                    options: [
+                        "Promoção imediata.",
+                        "Admoestação verbal.",
+                        "Bônus salarial.",
+                        "Licença ilimitada."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Outra medida disciplinar prevista é:",
+                    options: [
+                        "Admoestação registada.",
+                        "Aumento de função.",
+                        "Progressão automática de carreira.",
+                        "Prorrogação de férias."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Como medida disciplinar, pode ser aplicada:",
+                    options: [
+                        "Licença sem vencimento.",
+                        "Acúmulo de funções.",
+                        "Permuta de cargo.",
+                        "Redução temporária do salário.",
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "A despromoção consiste em:",
+                    options: [
+                        "Redução temporária do salário.",
+                        "Exoneração imediata.",
+                        "Rebaixamento do cargo ou categoria.",
+                        "Mudança de departamento."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "A medida disciplinar mais severa prevista é:",
+                    options: [
+                        "Admoestação verbal.",
+                        "Demissão.",
+                        "Redução de salário.",
+                        "Transferência administrativa."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "A redução temporária do salário em medida disciplinar pode durar de:",
+                    options: [
+                        "Um a três meses.",
+                        "Um a seis meses.",
+                        "Três a nove meses.",
+                        "Seis a doze meses."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "A redução salarial aplicada como medida disciplinar não pode exceder:",
+                    options: [
+                        "10% do salário-base mensal.",
+                        "15% do salário-base mensal.",
+                        "20% do salário-base mensal.",
+                        "25% do salário-base mensal."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "A despromoção consiste em:",
+                    options: [
+                        "Descida de um a três graus na escala hierárquica por 3 a 18 meses.",
+                        "Redução permanente do salário em 50%.",
+                        "Transferência para outro órgão sem função.",
+                        "Suspensão imediata das funções."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Se a despromoção não for possível para um funcionário, aplica-se:",
+                    options: [
+                        "Aumento do salário.",
+                        "Suspensão sem vencimento.",
+                        "Redução temporária do salário.",
+                        "Licença limitada."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "A aplicação de medida disciplinar sem instauração de processo é:",
+                    options: [
+                        "Sempre válida.",
+                        "Nula, exceto no caso de admoestação verbal.",
+                        "Válida apenas se houver aprovação do superior imediato.",
+                        "Permitida para qualquer infração leve."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "A decisão de instauração de processo disciplinar compete a:",
+                    options: [
+                        "Qualquer gestor do órgão.",
+                        "Departamento de recursos humanos.",
+                        "Instrutor designado.",
+                        "Titular do órgão máximo do serviço,."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "A instrução do processo disciplinar pode ser:",
+                    options: [
+                        "Delegada a outro funcionário.",
+                        "Realizada apenas pelo titular máximo.",
+                        "Suspensa sem motivo.",
+                        "Ignorada se o funcionário apresentar defesa."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "A duração da instrução do processo disciplinar é de:",
+                    options: [
+                        "30 dias a contar da notificação.",
+                        "60 dias, independentemente da notificação.",
+                        "45 dias a contar da notificação do despacho que designa o instrutor.",
+                        "90 dias, prorrogáveis automaticamente."
+                    ],
+                    correct: 2
+                },
+
+                {
+                    text: "A suspensão do presumível infractor preventiva não pode exceder:",
+                    options: [
+                        "15 dias.",
+                        "45 dias.",
+                        "60 dias.",
+                        "30 dias."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Durante a suspensão preventiva, é permitido:",
+                    options: [
+                        "Perder totalmente a remuneração.",
+                        "Ter desconto parcial do salário.",
+                        "Não perder a remuneração.",
+                        "Exercer funções em outro órgão."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Em caso de absolvição do funcionário suspenso, o serviço público deve:",
+                    options: [
+                        "Encerrar o processo sem aviso.",
+                        "Exarar uma nota a dar conhecimento.",
+                        "Aplicar uma sanção menor.",
+                        "Registrar apenas internamente."
+                    ],
+                    correct: 1
+                }
+
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

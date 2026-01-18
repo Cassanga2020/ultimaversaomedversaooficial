@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>Simulado – Pauta Deontológica</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">PAUTA DEONTOLÓGICA</h5>
+                <a href="deontologia.html" class="btn btn-gold btn-sm">
+                    Resumo da Pauta Deontológica
+                </a>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Pauta Deontológica</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+           </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+                {
+                    text: "Qual a linha certa sobre os VALORES ESSENCIAIS",
+                    options: [
+                        "Probidade , Interesse Público, Neutralidade, Integridade e Responsabilidade, Competência",
+                        "Legalidade, Dedicação, Neutralidade, Integridade e Responsabilidade, Competência",
+                        "Legalidade, Interesse Público, Neutralidade, Integridade e Responsabilidade, Competência",
+                        "Legalidade, Interesse Público, Parcimónia, Integridade e Responsabilidade, Competência"
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Qual a linha certa sobre os Deveres para com os Órgãos de Soberania",
+                    options: [
+                        "Zelo e Dedicação, Lealdade",
+                        "Zelo, Dedicação",
+                        "Legalidade, Lealdade",
+                        "Zelo e Dedicação, Parcimónia"
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Qual a linha certa sobre os Deveres para com o Cidadão",
+                    options: [
+                        "Qualidade na prestação do serviço público, Isenção e Imparcialidade, Dedicação , Cortesia e Informação, Probidade ",
+                        "Qualidade na prestação do serviço público, Isenção e Imparcialidade, Competência e Proporcionalidade, Cortesia e Informação, Probidade",
+                        "Qualidade na prestação do serviço público, Isenção e Imparcialidade, Dedicação , Cortesia e Informação, Reserva e Discrição ",
+                        "Lealdade, Isenção e Imparcialidade, Dedicação , Cortesia e Informação, Probidade"
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Qual a linha certa sobre os Deveres especiais para com a Administração Pública",
+                    options: [
+                        "Qualidade na prestação do serviço público, (Autoformação, Aperfeiçoamento e Actualização), Reserva e Discrição, Parcimónia, Lealdade",
+                        "Zelo e Dedicação, Serviço Público, Dedicação, (Autoformação, Aperfeiçoamento e Actualização), Reserva e Discrição, Parcimónia ",
+                        "Competência, Interesse Público, (Autoformação, Aperfeiçoamento e Actualização), Reserva e Discrição, Parcimónia, Solidariedade e Cooperação",
+                        "Serviço Público, Dedicação, (Autoformação, Aperfeiçoamento e Actualização), Reserva e Discrição, Parcimónia, Solidariedade e Cooperação "],
+                    correct: 3
+                },
+                {
+                    text: "Os trabalhadores da Administração Pública devem assumir o mérito, o brio e a eficiência como critérios mais elevados de profissionalismo no desempenho das suas funções públicas. A qualidade dos serviços públicos, em melhor servir, depende decisivamente do aumento constante da capacidade técnica e profissional dos agentes e funcionários públicos.",
+                    options: ["Qualidade na prestação do serviço público", "Zelo e Dedicação ", "Competência ", "Dedicação"],
+                    correct: 2
+                },
+                {
+                    text: "Os trabalhadores da Administração Pública devem, independentemente das suas convicções políticas ou ideológicas, agir com eficiência e objectividade e esforçar-se por dar resposta às solicitações e exigências dos órgãos da Administração a que estão afectos, em especial respeitando e fazendo respeitar os preceitos na Constituição e nas leis, assim como contribuindo para o cumprimento rigoroso dos deveres estabelecidos no ordenamento jurídico.",
+                    options: ["Legalidade ", "Zelo e Dedicação ", "Competência ", "Dedicação"],
+                    correct: 1
+                },
+                {
+                    text: "Os trabalhadores da Administração Pública devem desempenhar as suas funções com profundo espírito de missão, cumprindo as tarefas que lhes sejam confiadas, com prontidão, racionalidade e eficácia. O respeito pelos superiores hierárquicos, colegas e subordinados, bem como a destreza e criatividade na análise dos problemas e busca de soluções, deverão ser atributos de relevo na actuação dos trabalhadores públicos.",
+                    options: ["Lealdade", "Parcimónia", "Neutralidade", "Dedicação"],
+                    correct: 3
+                },
+                {
+                    text: "Os trabalhadores da Administração Pública têm o dever de adoptar uma postura e conduta profissionais ditadas pelos critérios da imparcialidade e objectividade no tratamento e resolução das matérias sob sua responsabilidade, observando sempre com justiça, ponderação e respeito o princípio da igualdade jurídica de todos os cidadãos perante a lei e abstendo-se de quaisquer considerações ou interesses subjectivos de natureza política, económica, religiosa ou outra.",
+                    options: ["Neutralidade ", "Interesse Público ", "Neutralidade", "Probidade"],
+                    correct: 0
+                },
+                {
+                    text: "Os trabalhadores da Administração Pública devem, no exercício das suas funções, pugnar pelo aumento da confiança dos cidadãos nas instituições públicas, bem como da eficácia e prestígio dos seus serviços. A verticalidade, a discrição, a lealdade e a transparência funcionais devem caracterizar a actividade de todos quantos, vinculados juridicamente à Administração Pública, comprometem-se em servi-la para bem dos interesses gerais da comunidade.",
+                    options: ["Competência", "Qualidade na prestação do serviço público", "Integridade e Responsabilidade ", "Neutralidade"],
+                    correct: 2
+                },
+                {
+                    text: "Qual das seguintes opções integra os princípios que fundamentam a actuação ética do trabalhador público?",
+                    options: ["Dedicação", "Competência", "Legalidade", "Parcimónia"],
+                    correct: 2
+                },
+                {
+                    text: "Assinale a alternativa que não corresponde a deveres relacionados com a relação entre trabalhadores da Administração Pública:",
+                    options: ["Espírito de equipa", "Solidariedade e cooperação", "Reserva e discrição", "Entreajuda funcional"],
+                    correct: 2
+                },
+                {
+                    text: "Qual das opções não se enquadra nas obrigações relativas à actuação ao serviço da colectividade?",
+                    options: ["Interesse público", "Neutralidade", "Lealdade institucional", "Legalidade"],
+                    correct: 2
+                },
+                {
+                    text: "Identifique a alternativa que não corresponde a deveres ligados à utilização correcta da função pública:",
+                    options: ["Parcimónia", "Probidade", "Dedicação", "Uso indevido da posição funcional"],
+                    correct: 3
+                },
+                {
+                    text: "Assinale a opção que não integra obrigações relativas ao desenvolvimento profissional do trabalhador público:",
+                    options: ["Autoformação", "Actualização contínua", "Aperfeiçoamento técnico", "Preferência pessoal"],
+                    correct: 3
+                },
+                {
+                    text: "Qual das seguintes alternativas não corresponde a deveres ligados ao atendimento aos cidadãos:",
+                    options: ["Cortesia", "Informação", "Isenção", "Reserva funcional"],
+                    correct: 3
+                },
+                {
+                    text: "É proibida a aceitação de benefícios que comprometam a independência do juízo funcional.",
+                    options: ["Dever de dedicação", "Dever de probidade", "Dever de cooperação", "Princípio da legalidade"],
+                    correct: 1
+                },
+                {
+                    text: "A função pública não deve ser utilizada para fins de interesse particular.",
+                    options: ["Dever funcional interno", "Obrigação no relacionamento com os cidadãos", "Dever para com os órgãos de soberania", "Dever especial para com a Administração"],
+                    correct: 3
+                },
+                {
+                    text: "O exercício funcional deve contribuir para a eficácia dos serviços públicos.",
+                    options: ["Obrigação no relacionamento com os cidadãos", "Princípio estruturante", "Dever funcional interno", "Dever para com os órgãos de soberania"],
+                    correct: 1
+                }
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

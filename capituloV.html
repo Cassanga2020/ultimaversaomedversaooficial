@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>LEI DE BASES DA FUNÇÃO PÚBLICA ---CAPÍTULO V--- Princípios Gerais sobre o Recrutamento e Seleção de Candidatos</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Princípios Gerais sobre o Recrutamento e Seleção de Candidatos</h5>
+                <a href="deontologia.html" class="btn btn-gold btn-sm">
+                    Resumo da Pauta Deontológica
+                </a>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Princípios Gerais sobre o Recrutamento e Seleção de Candidatos</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+            </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+                {
+                    text: "A admissão de pessoal na Função Pública deve obedecer a:",
+                    options: [
+                        "Convite direto do órgão público, sem necessidade de concurso.",
+                        "Processo seletivo interno simplificado.",
+                        "Concurso público, de forma objetiva e transparente.",
+                        "Decisão exclusiva do superior hierárquico."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "O que ocorre se um funcionário for admitido no quadro definitivo sem concurso público?",
+                    options: [
+                        "O ato de provimento é nulo.",
+                        "O funcionário permanece no cargo temporariamente.",
+                        "O ato é válido, mas precisa de homologação posterior.",
+                        "O ato depende de aprovação do titular do órgão."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O recrutamento e a seleção de pessoal na Função Pública devem obedecer a quais princípios?",
+                    options: [
+                        "Liberdade de candidatura, igualdade, objetividade e concorrência justa.",
+                        "Escolha do órgão, preferência por experiência anterior, e avaliação subjetiva.",
+                        "Convite direto e seleção baseada em contatos pessoais.",
+                        "Avaliação apenas por antiguidade e tempo de serviço."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Entre os princípios do recrutamento e seleção, estão incluídos:",
+                    options: [
+                        "Avaliação subjetiva e liberdade total do júri.",
+                        "Exclusão de candidatos por formação acadêmica.",
+                        "Preferência por candidatos internos, sem divulgação de provas.",
+                        "Rotatividade do júri e divulgação do sistema de classificação."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Os concursos na Função Pública podem ser de:",
+                    options: [
+                        "Promoção ou progressão.",
+                        "Ingresso ou acesso.",
+                        "Transferência ou mobilidade interna.",
+                        "Substituição ou acumulação."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "O concurso de ingresso na Função Pública tem como objetivo:",
+                    options: [
+                        "Promover funcionários em cargos de chefia.",
+                        "Permitir transferência entre órgãos públicos.",
+                        "Preencher vaga na categoria de início da carreira.",
+                        "Substituir temporariamente funcionários em cargos de direção."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Quando o concurso de ingresso é interno, significa que:",
+                    options: [
+                        "Está aberto apenas a cidadãos externos.",
+                        "Pode ser feito sem concurso público.",
+                        "Permite acumulação de funções entre órgãos.",
+                        "Está aberto a funcionários do quadro definitivo do órgão."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "O concurso de ingresso é externo quando:",
+                    options: [
+                        "Está aberto a funcionários internos do mesmo órgão.",
+                        "Está aberto a cidadãos sem vínculo ou que não pertençam ao órgão.",
+                        "Exige apenas avaliação subjetiva do júri.",
+                        "Permite substituição temporária sem concurso."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "O concurso de acesso na Função Pública tem como objetivo:",
+                    options: [                        
+                        "Preencher vaga na categoria imediatamente superior da mesma carreira.",
+                        "Preencher vagas em cargos de chefia fora da carreira.",
+                        "Permitir ingresso de novos funcionários externos.",
+                        "Substituir temporariamente funcionários em cargos inferiores."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Quem pode candidatar-se ao concurso de acesso?",
+                    options: [
+                        "Qualquer cidadão, mesmo sem vínculo com a Função Pública.",
+                        "Apenas funcionários do quadro com provimento definitivo.",
+                        "Funcionários temporários ou em regime de interinidade.",
+                        "Somente membros do órgão de direção."
+                    ],
+                    correct: 1
+                }
+                
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>LEI DE BASES DA FUNÇÃO PÚBLICA ---CAPÍTULO I--- Disposições Gerais</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">DISPOSIÇÕES INICIAIS</h5>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Disposições Gerais</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+           </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+                {
+                    text: "Conjunto de atribuições permanentes ou transitórias de carácter profissional, exercidas por funcionários e agentes nos órgãos, organismos e serviços da Administração Pública, mediante qualquer uma das modalidades de vínculo de emprego público;",
+                    options: [
+                        "Função","Função Pública","Categoria","Carreira"],
+                    correct: 1
+                },
+                {
+                    text: "Conjunto hierarquizado de categorias da mesma natureza, a que os funcionários ingressam ou acedem de acordo com a qualificação, a antiguidade e o mérito evidenciado no desempenho profissional;",
+                    options: [
+                        "Função","Função Pública","Categoria","Carreira"],
+                    correct: 3
+                },
+                {
+                    text: "Conjunto de postos de trabalho, inseridos num determinado órgão, organismo ou serviço com objectivo idêntico ou semelhante no que diz respeito às suas principais actividades e responsabilidades, que exigem dos seus titulares um determinado perfil mínimo de qualificação, experiência e outros requisitos;",
+                    options: ["Função","Função Pública","Categoria","Carreira"],
+                    correct: 0
+                },
+                {
+                    text: "Posição que o funcionário ocupa no âmbito de uma determinada carreira, fixada de acordo com o conteúdo funcional e qualificação profissional da função e a tabela de remuneração da Função Pública;",
+                    options: ["Função","Função Pública","Categoria","Carreira"],
+                    correct: 2
+                },
+                {
+                    text: "Pessoa que desempenha funções permanentes na Administração Pública e que possui um vínculo de emprego público por nomeação;",
+                    options: ["Funcionário","Funcionário Público","Agente","Agente Administrativo"],
+                    correct: 0
+                },
+                {
+                    text: "Pessoa que, mediante nomeação provisória ou através de contrato de trabalho público, ingressa na Função Pública;",
+                    options: [
+                        "Funcionário","Funcionário Público","Agente","Agente Administrativo"],
+                    correct: 3
+                },
+                {
+                    text: "Mudança de um funcionário de um órgão, organismo ou serviço para outro, para o exercício da mesma função ou função diferente, dentro de um mesmo departamento ministerial ou para serviço de outro departamento ministerial, órgãos, organismo ou serviço diferente;",
+                    options: [
+                        "Transferência","Mobilidade","Permuta","Substituição"],
+                    correct: 1
+                },
+                {
+                    text: "Documento que contém a indicação das respectivas carreiras, categorias, especialidades, bem como o número de postos de trabalho necessários para melhor prossecução das atribuições do órgão, organismo ou serviço;",
+                    options: [
+                        "Quadro de Pessoal da Função Pública","Função Pública","Quadro de Pessoal ","Carreira"],
+                    correct: 1
+                },
+                {
+                    text: "Vínculo pelo qual, excepcionalmente, é constituída uma relação jurídico-laboral para o exercício de uma função pública e sujeito ao regime dos funcionários.",
+                    options: [
+                        "Contrato de Trabalho Público ","Quadro de Pessoal","Agente Administrativo","Contrato de Trabalho po Termo Certo"],
+                    correct: 1
+                }
+                
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

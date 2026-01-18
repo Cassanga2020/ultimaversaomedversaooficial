@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste de Conhecimentos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      margin: 5px 0;
+      padding: 10px;
+      width: 100%;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="question">
+    <h3>Qual é a capital de Angola?</h3>
+    <div class="options">
+      <button onclick="checkAnswer(this, false)">Huambo</button>
+      <button onclick="checkAnswer(this, true)">Luanda</button>
+      <button onclick="checkAnswer(this, false)">Lubango</button>
+      <button onclick="checkAnswer(this, false)">Benguela</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <!-- Link para o arquivo JavaScript -->
+  <script src="script.js"></script>
+   <footer>
+    <div class="container">
+      <p>&copy; 2025 Sua Plataforma de Estude Connosco. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
+

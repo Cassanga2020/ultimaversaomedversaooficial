@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma de Estudos</title>
+  <link href="./css/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- Cabeçalho -->
+  <header class="bg-white dark:bg-gray-800 shadow p-4">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">📘 Plataforma de Estudos</h1>
+      <button onclick="toggleDarkMode()" id="darkToggle" class="text-2xl text-gray-700 dark:text-gray-200 transition">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="app" class="p-6 max-w-3xl mx-auto">
+    <div class="options">
+      <button class="w-full py-3 px-4 mb-3 rounded text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+        Opção 1
+      </button>
+      <button class="w-full py-3 px-4 mb-3 rounded text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+        Opção 2
+      </button>
+      <button class="w-full py-3 px-4 mb-3 rounded text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+        Opção 3
+      </button>
+      <button class="w-full py-3 px-4 mb-3 rounded text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+        Opção 4
+      </button>
+    </div>
+  </main>
+
+  
+  <!-- Script para alternância de modo escuro -->
+  <script>
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById('darkToggle');
+
+      html.classList.toggle('dark');
+
+      if (html.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+        icon.textContent = '☀️';
+      } else {
+        localStorage.setItem('theme', 'light');
+        icon.textContent = '🌙';
+      }
+    }
+
+    // Ativar modo escuro automaticamente com base no localStorage ou preferência do sistema
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const icon = document.getElementById('darkToggle');
+
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      }
+    })();
+  </script>
+
+  <!-- Script JS principal -->
+  <script src="script.js"></script>
+</body>
+</html>
+

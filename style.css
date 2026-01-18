@@ -1,0 +1,930 @@
+/* style.css */
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6; /* Um cinza claro para o fundo */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Cabeçalho --- */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4a90e2; /* Cor azul similar ao logo */
+    text-decoration: none;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li {
+    margin-left: 20px;
+    position: relative; /* Para o dropdown */
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    padding: 5px 0;
+    display: block;
+}
+
+.nav ul li a:hover {
+    color: #4a90e2;
+}
+
+.arrow-down {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #555;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Estilos para botões */
+.button-link {
+    text-decoration: none;
+    color: #555;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.button-link:hover {
+    color: #4a90e2;
+}
+
+.button-primary {
+    background-color: #f7b500; /* Laranja/amarelo */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.button-primary:hover {
+    background-color: #e0a300;
+}
+
+.button-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.button-secondary:hover {
+    background-color: #d0d0d0;
+}
+
+
+/* --- Seção Principal (Hero) --- */
+.hero-section {
+    background-color: #333; /* Azul da seção principal */
+    color: #fff;
+    padding: 80px 0;
+    margin-bottom: 40px;
+}
+
+.hero-section .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-content {
+    flex: 2;
+    padding-right: 40px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-plans {
+    flex: 1;
+    background-color: #f7b500; /* Laranja/amarelo */
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hero-plans p {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.hero-plans h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.hero-plans .price {
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.hero-plans .cents {
+    font-size: 30px;
+    vertical-align: super;
+}
+
+/* --- Seção de Mentorias --- */
+.mentorship-section {
+    background-color: #333; /* Fundo escuro */
+    color: #fff;
+    padding: 40px 0;
+    margin-bottom: 40px;
+}
+
+.mentorship-section .container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.mentorship-text h3 {
+    font-size: 20px;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.mentorship-text h2 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.mentorship-image-text {
+    display: flex;
+    align-items: center;
+    margin-left: 50px; /* Ajuste conforme necessário */
+}
+
+.mentorship-image-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+.mentorship-image-text p {
+    font-size: 18px;
+    max-width: 300px;
+    text-align: left;
+}
+
+/* --- Seção "Descubra o concurso certo para você" --- */
+.discover-section {
+    padding: 40px 0;
+}
+
+.discover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.discover-header h2 {
+    font-size: 32px;
+    color: #333;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #555;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-button.active {
+    color: #4a90e2;
+    border-bottom: 3px solid #4a90e2;
+}
+
+.tab-button:hover:not(.active) {
+    color: #4a90e2;
+}
+
+.contest-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card p {
+    font-size: 16px;
+    color: #666;
+}
+
+/* Cores específicas para os cards (ajuste conforme a imagem) */
+.card-federal-police {
+    background-color: #f7c56a; /* Tom de amarelo/marrom */
+}
+
+.card-ibama {
+    background-color: #6ac88e; /* Tom de verde */
+}
+
+.card-banco-brasil {
+    background-color: #5d9ade; /* Tom de azul */
+}
+
+.card-mpu {
+    background-color: #8c8c8c; /* Tom de cinza */
+}
+
+/* --- Rodapé (opcional) --- */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+/* --- Responsividade (Media Queries) --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .nav ul li {
+        margin: 5px 0;
+    }
+
+    .header-actions {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .button-link, .button-primary {
+        margin: 5px;
+    }
+
+    .hero-section .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .hero-plans {
+        width: 80%;
+    }
+
+    .mentorship-section .container {
+        flex-direction: column;
+    }
+
+    .mentorship-image-text {
+        flex-direction: column;
+        margin-left: 0;
+        margin-top: 30px;
+    }
+
+    .mentorship-image-text img {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .discover-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .discover-header h2 {
+        margin-bottom: 20px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        flex: 1 1 auto;
+        margin: 5px;
+    }
+
+    .contest-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Responsividade (Media Queries) --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .nav ul li {
+        margin: 5px 0;
+    }
+
+    .header-actions {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .button-link, .button-primary {
+        margin: 5px;
+    }
+
+    .hero-section .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .hero-plans {
+        width: 80%;
+    }
+
+    .mentorship-section .container {
+        flex-direction: column;
+    }
+
+    .mentorship-image-text {
+        flex-direction: column;
+        margin-left: 0;
+        margin-top: 30px;
+    }
+
+    .mentorship-image-text img {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .discover-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .discover-header h2 {
+        margin-bottom: 20px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        flex: 1 1 auto;
+        margin: 5px;
+    }
+
+    .contest-cards {
+        grid-template-columns: 1fr;
+    }
+    body{
+        background-color: white;
+        color: black;
+        transition: all 0.3s aese;
+    }
+    .dark-mode{
+        background-color: #121212;
+        color: #ffffff;
+    }
+}
+/* style.css */
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6; /* Um cinza claro para o fundo */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Cabeçalho --- */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4a90e2; /* Cor azul similar ao logo */
+    text-decoration: none;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li {
+    margin-left: 20px;
+    position: relative; /* Para o dropdown */
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    padding: 5px 0;
+    display: block;
+}
+
+.nav ul li a:hover {
+    color: #4a90e2;
+}
+
+.arrow-down {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #555;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Estilos para botões */
+.button-link {
+    text-decoration: none;
+    color: #555;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.button-link:hover {
+    color: #4a90e2;
+}
+
+.button-primary {
+    background-color: #f7b500; /* Laranja/amarelo */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.button-primary:hover {
+    background-color: #e0a300;
+}
+
+.button-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.button-secondary:hover {
+    background-color: #d0d0d0;
+}
+
+
+/* --- Seção Principal (Hero) --- */
+.hero-section {
+    background-color: #333; /* Azul da seção principal */
+    color: #fff;
+    padding: 80px 0;
+    margin-bottom: 40px;
+}
+
+.hero-section .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-content {
+    flex: 2;
+    padding-right: 40px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-plans {
+    flex: 1;
+    background-color: #f7b500; /* Laranja/amarelo */
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hero-plans p {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.hero-plans h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.hero-plans .price {
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.hero-plans .cents {
+    font-size: 30px;
+    vertical-align: super;
+}
+
+/* --- Seção de Mentorias --- */
+.mentorship-section {
+    background-color: #333; /* Fundo escuro */
+    color: #fff;
+    padding: 40px 0;
+    margin-bottom: 40px;
+}
+
+.mentorship-section .container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.mentorship-text h3 {
+    font-size: 20px;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.mentorship-text h2 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.mentorship-image-text {
+    display: flex;
+    align-items: center;
+    margin-left: 50px; /* Ajuste conforme necessário */
+}
+
+.mentorship-image-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+.mentorship-image-text p {
+    font-size: 18px;
+    max-width: 300px;
+    text-align: left;
+}
+
+/* --- Seção "Descubra o concurso certo para você" --- */
+.discover-section {
+    padding: 40px 0;
+}
+
+.discover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.discover-header h2 {
+    font-size: 32px;
+    color: #333;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 15px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #555;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-button.active {
+    color: #4a90e2;
+    border-bottom: 3px solid #4a90e2;
+}
+
+.tab-button:hover:not(.active) {
+    color: #4a90e2;
+}
+
+.contest-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card p {
+    font-size: 16px;
+    color: #666;
+}
+
+/* Cores específicas para os cards (ajuste conforme a imagem) */
+.card-federal-police {
+    background-color: #f7c56a; /* Tom de amarelo/marrom */
+}
+
+.card-ibama {
+    background-color: #6ac88e; /* Tom de verde */
+}
+
+.card-banco-brasil {
+    background-color: #5d9ade; /* Tom de azul */
+}
+
+.card-mpu {
+    background-color: #8c8c8c; /* Tom de cinza */
+}
+
+/* --- Rodapé (opcional) --- */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    font-size: 14px;
+}
+#options {
+  display: flex;
+  flex-direction: column;  /* coloca as opções na vertical */
+  gap: 10px;
+}
+
+/* Botões ou labels das opções */
+#options label {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Opção selecionada (se usares input radio + label for=id) */
+#options input[type="radio"]:checked + label {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+/* Suporte ao modo escuro */
+body.dark-mode #options label {
+  background-color: #2a2a2a;
+  color: white;
+  border-color: #555;
+}
+
+body.dark-mode #options input[type="radio"]:checked + label {
+  background-color: #198754; /* verde bootstrap */
+  color: white;
+  border-color: #198754;
+}
+/* Estilo padrão do enunciado */
+#question-text {
+  font-size: 18px;
+  color: #000; /* texto preto no modo claro */
+  margin-bottom: 15px;
+}
+
+/* Modo escuro: texto branco no enunciado */
+body.dark-mode #question-text {
+  color: #fff; /* texto branco no modo escuro */
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+  background-color: #fff;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+.header {
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.nav a, .button-link {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.button-primary {
+  background-color: #e0a300;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-block;
+  min-width: 120px;       /* largura mínima opcional */
+  text-align: center;
+  white-space: nowrap;    /* evita quebra desnecessária */
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.dark-mode .card {
+  background-color: #1f1f1f;
+}

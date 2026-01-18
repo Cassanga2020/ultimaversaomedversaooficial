@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <title>LEI DE BASES DA FUNÇÃO PÚBLICA ---CAPÍTULO X--- Regime Jurídico das Faltas, Férias e Licenças</title>
+
+
+        <!-- Bootstrap 5 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --gold: #c9a227;
+                --gold-dark: #a8841f;
+                --bg-light: #f5f7fa;
+                --bg-dark: #121212;
+                --card-dark: #1e1e1e;
+                --text-dark: #e0e0e0;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                transition: background 0.3s, color 0.3s;
+            }
+
+            body.dark-mode {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+
+            .card {
+                border: none;
+            }
+
+            .dark-mode .card {
+                background-color: var(--card-dark);
+                color: var(--text-dark);
+            }
+
+            .btn-gold {
+                background-color: var(--gold);
+                color: #000;
+                font-weight: 600;
+            }
+
+            .btn-gold:hover {
+                background-color: var(--gold-dark);
+            }
+
+            .progress {
+                background-color: #ddd;
+            }
+
+            .progress-bar {
+                background-color: var(--gold);
+            }
+
+            .dark-mode .progress {
+                background-color: #2c2c2c;
+            }
+
+            .form-check-input:checked {
+                background-color: var(--gold);
+                border-color: var(--gold);
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="py-3 border-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Regime Jurídico das Faltas, Férias e Licenças</h5>
+
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleDarkMode()">
+                    🌙 / ☀️
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="container my-5">
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Simulado – Regime Jurídico das Faltas, Férias e Licenças</h3>
+
+                    <div class="d-flex justify-content-between fw-bold mb-2">
+                        <div>Questão <span id="current">1</span>/<span id="total">0</span></div>
+                        <div>⏱️ <span id="timer">60:00</span></div>
+                    </div>
+
+                    <div class="progress mb-4" style="height: 20px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+
+                    <div id="quiz"></div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-outline-secondary w-50" onclick="prevQuestion()">⬅ Anterior</button>
+                        <button class="btn btn-gold w-50" onclick="nextQuestion()">Próxima ➡</button>
+                    </div>
+
+                </div> 
+            </div>
+        </div>
+        <script>
+
+
+            /* ===== MODO DO NAVEGADOR ===== */
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedMode = localStorage.getItem("theme");
+            if (savedMode === "dark" || (!savedMode && prefersDark)) {
+                document.body.classList.add("dark-mode");
+            }
+
+            function toggleDarkMode() {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem("theme",
+                        document.body.classList.contains("dark-mode") ? "dark" : "light"
+                        );
+            }
+
+            /* ===== CONFIG ===== */
+            let time = 3600;
+            let index = 0;
+            let score = 0;
+            let answers = [];
+            /* ⚠️ MANTÉM O TEU ARRAY COMPLETO DE QUESTÕES AQUI */
+            const questions = [
+
+                {
+                    text: "Ausência do funcionário ou trabalhador do local em que deve desempenhar a actividade durante o período normal de trabalho diário",
+                    options: [
+                        "Licença", "Falta", "Autorização", "Falta Autorizaga"],
+                    correct: 1
+                },
+                {
+                    text: "As faltas do funcionário público podem ser classificadas como:",
+                    options: [
+                        "Justificadas ou injustificadas.",
+                        "Leves ou graves apenas.",
+                        "Temporárias ou permanentes.",
+                        "Administrativas ou políticas."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Faltas justificadas são aquelas que:",
+                    options: [
+                        "Não precisam de autorização da entidade pública.",
+                        "São consideradas graves e puníveis.",
+                        "São autorizadas pela entidade pública ou previstas em lei.",
+                        "Ocorrem sem comunicação ao órgão."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Faltas injustificadas são aquelas que:",
+                    options: [
+                        "São autorizadas pela entidade pública.",
+                        "Não são autorizadas ou não cumprem obrigações legais.",
+                        "Ocorrem durante férias legais.",
+                        "Sempre resultam em exoneração automática."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Para justificar a ausência, o funcionário público deve:",
+                    options: [
+                        "Comunicar a ausência após o seu regresso.",
+                        "Informar apenas o superior imediato verbalmente.",
+                        "Apresentar justificativo apenas se solicitado.",
+                        "Solicitar autorização prévia com fundamento e comprovativo."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Em caso de falecimento de familiares diretos, o funcionário público tem direito a:",
+                    options: [
+                        "Até cinco dias úteis consecutivos.",
+                        "Até dez dias úteis, seguidos ou interpolados.",
+                        "Apenas três dias úteis consecutivos.",
+                        "Um período definido pelo superior imediato."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "No falecimento de tios, sobrinhos, avós, sogros, netos, genros ou noras, o funcionário público tem direito a:",
+                    options: [
+                        "Até três dias úteis.",
+                        "Até dez dias úteis.",
+                        "Até cinco dias úteis.",
+                        "Um período definido caso a caso."
+                    ],
+                    correct: 2
+                }, {
+                    text: "Quando o funeral ocorre em localidade distante do local de trabalho, o funcionário público:",
+                    options: [
+                        "Perde o direito às faltas por falecimento.",
+                        "Tem direito ao tempo necessário para deslocação, sem remuneração.",
+                        "Recebe remuneração adicional pela deslocação.",
+                        "Depende de autorização especial do ministério."
+                    ],
+                    correct: 1
+                }, {
+                    text: "Nas faltas para cumprimento de obrigações legais, o pagamento do salário está limitado a:",
+                    options: [
+                        "Dois dias por mês e oito dias por ano.",
+                        "Três dias por mês e dez dias por ano.",
+                        "Cinco dias por mês sem limite anual.",
+                        "Oito dias por ano sem limite mensal."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Para justificar faltas por obrigações legais, o funcionário deve apresentar:",
+                    options: [
+                        "Declaração verbal do superior imediato.",
+                        "Relatório interno do serviço de recursos humanos.",
+                        "Apenas a convocatória sem identificação.",
+                        "Comprovativo idóneo com local, data e período."
+                    ],
+                    correct: 3
+                }, {
+                    text: "As faltas por exercício de funções em órgão executivo de sindicato são remuneradas até:",
+                    options: [
+                        "Três dias úteis por mês.",
+                        "Quatro dias úteis por mês.",
+                        "Cinco dias úteis por mês.",
+                        "Oito dias úteis por mês."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Para Delegados Sindicais ou membros de órgãos representativos, as faltas remuneradas estão limitadas a:",
+                    options: [
+                        "Quatro horas por mês.",
+                        "Oito horas por mês.",
+                        "Cinco horas por mês.",
+                        "Um dia útil por mês."
+                    ],
+                    correct: 2
+                }, {
+                    text: "Um dos efeitos imediatos das faltas injustificadas é:",
+                    options: [
+                        "Suspensão automática da carreira.",
+                        "Transferência obrigatória de serviço.",
+                        "Exoneração sem processo.",
+                        "Perda de remuneração."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "As faltas injustificadas produzem efeitos também sobre:",
+                    options: [
+                        "O período de férias do funcionário.",
+                        "O tempo de estágio probatório.",
+                        "A progressão automática na carreira.",
+                        "O horário normal de trabalho."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Além dos efeitos financeiros, as faltas injustificadas podem gerar:",
+                    options: [
+                        "Avaliação positiva de desempenho.",
+                        "Promoção condicionada.",
+                        "Responsabilização disciplinar.",
+                        "Prorrogação do vínculo laboral."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Quando a falta injustificada coincide com férias ou feriados, o desconto salarial é:",
+                    options: [
+                        "Um dia por cada dia de ausência.",
+                        "Dois dias por cada dia de ausência.",
+                        "Metade do salário diário.",
+                        "Limitado a um dia por mês."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "No caso de meio-dia de ausência injustificada em datas especiais, o desconto corresponde a:",
+                    options: [
+                        "Um dia de desconto salarial.",
+                        "Meio dia de remuneração.",
+                        "Dois dias de desconto salarial.",
+                        "Nenhum desconto aplicável."
+                    ],
+                    correct: 0
+                }, {
+                    text: "O período normal de férias anuais na Função Pública é de:",
+                    options: [
+                        "Vinte dias úteis por ano.",
+                        "Vinte e dois dias úteis por ano.",
+                        "Vinte e cinco dias úteis por ano.",
+                        "Trinta dias corridos por ano."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Ao período normal de férias acrescem 3 dias adicionais por:",
+                    options: [
+                        "Cada dez anos de serviço.",
+                        "Cada cinco anos de serviço.",
+                        "Cada quinze anos de serviço.",
+                        "Cada vinte anos de serviço."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "No ano de admissão ao trabalho, o período de férias corresponde a:",
+                    options: [
+                        "Um dia por mês completo, sem limite.",
+                        "Três dias por mês completo, sem limite.",
+                        "Dois dias por mês completo, com limite mínimo.",
+                        "Vinte e dois dias fixos no ano."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Quando o contrato esteve suspenso por facto do trabalhador, as férias:",
+                    options: [
+                        "São anuladas no ano em causa.",
+                        "São calculadas de forma idêntica ao ano de admissão.",
+                        "São reduzidas automaticamente para metade.",
+                        "Dependem de decisão do superior imediato."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Na cessação definitiva de funções, a remuneração de férias corresponde a:",
+                    options: [
+                        "Dois dias e meio por cada mês completo de serviço.",
+                        "Dois dias por cada mês completo de serviço.",
+                        "Três dias por cada mês completo de serviço.",
+                        "Um dia por cada mês completo de serviço."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Se a cessação ocorrer antes do gozo das férias vencidas em 1 de Janeiro, o funcionário:",
+                    options: [
+                        "Perde o direito às férias vencidas.",
+                        "Tem apenas direito ao subsídio de férias.",
+                        "Recebe a remuneração e o subsídio correspondentes.",
+                        "Depende de autorização superior para receber."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "As férias vencidas e não gozadas, em caso de cessação, contam para:",
+                    options: [
+                        "Efeitos disciplinares.",
+                        "Efeitos de avaliação.",
+                        "Efeitos de progressão automática.",
+                        "Efeitos de antiguidade."
+                    ],
+                    correct: 3
+                }, {
+                    text: "Nos contratos de trabalho público a termo certo até um ano, o período de férias corresponde a:",
+                    options: [
+                        "Um dia útil por mês completo.",
+                        "Dois dias úteis por mês completo.",
+                        "Três dias úteis por mês completo.",
+                        "Vinte e dois dias por ano."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "As férias nos contratos a termo certo podem ser:",
+                    options: [
+                        "Obrigatoriamente gozadas sem exceção.",
+                        "Convertidas em licença sem vencimento.",
+                        "Substituídas pela remuneração correspondente.",
+                        "Acumuladas para o contrato seguinte."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Ausência prolongada do serviço, mediante autorização, que não seja por motivo de férias.",
+                    options: [
+                        "Licença", "Falta", "Autorização", "Doença"],
+                    correct: 0
+                }, {
+                    text: "Qual é a duração inicial das licenças por doença concedidas ao funcionário público?",
+                    options: [
+                        "Até 30 dias, sem possibilidade de prorrogação.",
+                        "Até 30 dias, prorrogáveis uma única vez pelo mesmo período.",
+                        "Até 30 dias, sem necessidade de relatório médico.",
+                        "Até 30 dias, dependendo da autorização do superior."
+                    ],
+                    correct: 1
+                }, {
+                    text: "Qual é a duração inicial da licença parental exclusiva da mãe?",
+                    options: [
+                        "Até 60 dias.",
+                        "Até 120 dias.",
+                        "Até 90 dias.",
+                        "Até 30 dias."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "No caso de nascimento múltiplo, a licença parental da mãe é acrescida de:",
+                    options: [
+                        "30 dias por cada criança.",
+                        "15 dias por cada criança.",
+                        "45 dias por cada criança.",
+                        "Não há acréscimo."
+                    ],
+                    correct: 0
+                }, {
+                    text: "O funcionário pai tem direito a ausentar-se por quantos dias úteis no nascimento do filho?",
+                    options: [
+                        "Cinco dias úteis.",
+                        "Dez dias úteis.",
+                        "Sete dias úteis.",
+                        "Quatro dias úteis."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "A licença paternal pode ser gozada:",
+                    options: [
+                        "Apenas no dia do nascimento.",
+                        "Em qualquer momento do mês seguinte.",
+                        "Apenas na primeira semana após o parto.",
+                        "Seguidos ou interpolados até 15 dias após o nascimento."
+                    ],
+                    correct: 3
+                }, {
+                    text: "Em caso de tutela ou adopção de menor até cinco anos, o período de licença é de:",
+                    options: [
+                        "30 dias.",
+                        "45 dias.",
+                        "60 dias.",
+                        "15 dias."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "No caso de adopção múltipla, o período de licença é acrescido de:",
+                    options: [
+                        "15 dias por cada criança além da primeira.",
+                        "10 dias por cada criança além da primeira.",
+                        "20 dias por cada criança além da primeira.",
+                        "Não há acréscimo."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O adoptante não tem direito a licença quando:",
+                    options: [
+                        "Adota um filho menor de cinco anos.",
+                        "Adota mais de uma criança ao mesmo tempo.",
+                        "Adota filho do cônjuge ou de pessoa em união de facto.",
+                        "O menor é maior de cinco anos."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Se o adoptante falecer ou ficar incapacitado durante a licença, o cônjuge sobrevivo tem direito a:",
+                    options: [
+                        "A licença proporcional ao período não gozado, ou mínimo de 10 dias.",
+                        "A licença completa de 45 dias apenas.",
+                        "Não tem direito a licença.",
+                        "Recebe apenas o subsídio correspondente sem licença."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Por ocasião do casamento, o funcionário público tem direito a:",
+                    options: [
+                        "Cinco dias úteis de licença.",
+                        "Dez dias úteis de licença.",
+                        "Quinze dias úteis de licença.",
+                        "Vinte dias úteis de licença."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Por ocasião das bodas de prata ou de ouro, o funcionário tem direito a:",
+                    options: [
+                        "Três dias de calendário.",
+                        "Um dia de calendário.",
+                        "Cinco dias úteis.",
+                        "Sete dias úteis."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "O funcionário pode requerer licença limitada por até:",
+                    options: [
+                        "Três meses.",
+                        "Seis meses.",
+                        "Nove meses.",
+                        "Doze meses."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "A licença limitada pode ser prorrogada até um máximo de:",
+                    options: [
+                        "Oito meses.",
+                        "Dez meses.",
+                        "Dois anos.",
+                        "Um ano."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Durante a licença limitada, o funcionário pode:",
+                    options: [
+                        "Exercer funções em outro serviço público.",
+                        "Exercer funções apenas em outro órgão da Administração.",
+                        "Não exercer qualquer função ou cargo nos serviços públicos.",
+                        "Exercer cargo de confiança se autorizado."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Após o término da licença limitada, é permitido:",
+                    options: [
+                        "Solicitar licença ilimitada.",
+                        "Solicitar nova licença limitada imediatamente.",
+                        "Exercer outra função pública sem restrições.",
+                        "Prorrogar a licença limitada sem autorização."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "Qual o tempo mínimo de serviço efetivo necessário para que um funcionário possa requerer licença limitada?",
+                    options: [
+                        "Um ano.",
+                        "Dois anos.",
+                        "Três anos.",
+                        "Cinco anos."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Para requerer licença ilimitada, o funcionário deve ter:",
+                    options: [
+                        "Provimento definitivo e pelo menos cinco anos de serviço.",
+                        "Três anos de serviço e avaliação positiva.",
+                        "Pelo menos dez anos de serviço em qualquer órgão.",
+                        "Qualquer tempo de serviço com autorização do superior."
+                    ],
+                    correct: 0
+                },
+                {
+                    text: "A licença ilimitada é concedida mediante:",
+                    options: [
+                        "Requerimento ao departamento de recursos humanos.",
+                        "Despacho do titular máximo do órgão ou serviço público.",
+                        "Decisão do júri de avaliação interna.",
+                        "Autorização verbal do superior imediato."
+                    ],
+                    correct: 1
+                },
+                {
+                    text: "Durante a licença ilimitada, o funcionário pode:",
+                    options: [
+                        "Ser provido em cargos do quadro dos órgãos e serviços.",
+                        "Exercer funções administrativas em outro órgão.",
+                        "Não ser provido em lugares do quadro abrangido pela lei.",
+                        "Participar em concursos internos sem restrição."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "A licença ilimitada não pode ter duração inferior a ___ nem exceder ___:",
+                    options: [
+                        "6 meses e 5 anos.",
+                        "2 anos e 8 anos.",
+                        "3 anos e 12 anos.",
+                        "1 ano e 10 anos."
+                    ],
+                    correct: 3
+                },
+                {
+                    text: "Se o funcionário não requerer regresso após o período máximo da licença, o vínculo com a entidade pública:",
+                    options: [
+                        "É automaticamente renovado por cinco anos.",
+                        "Permanece suspenso até o retorno solicitado.",
+                        "Extingue-se sem prejuízo dos direitos de aposentação ou reforma.",
+                        "Depende de aprovação do superior imediato."
+                    ],
+                    correct: 2
+                },
+                {
+                    text: "Entre dois períodos sucessivos de licença ilimitada, o intervalo mínimo deve ser:",
+                    options: [
+                        "Igual à metade do período anterior.",
+                        "Igual ao período da licença precedente.",
+                        "Sempre de seis meses.",
+                        "Determinado pelo superior imediato."
+                    ]
+                    }
+            ]; // <-- cola aqui o array que já tens
+
+
+            document.getElementById("total").innerText = questions.length;
+            /* ===== FUNÇÕES ===== */
+            function loadQuestion() {
+                const q = questions[index];
+                document.getElementById("current").innerText = index + 1;
+                let html = `<div class="fw-bold mb-3">${q.text}</div>`;
+                q.options.forEach((opt, i) => {
+                    const checked = answers[index] === i ? "checked" : "";
+                    html += `
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="option" value="${i}" ${checked}>
+                        <label class="form-check-label">${opt}</label>
+                    </div>
+                `;
+                });
+                document.getElementById("quiz").innerHTML = html;
+                updateProgress();
+            }
+
+            function nextQuestion() {
+                saveAnswer();
+                if (index < questions.length - 1) {
+                    index++;
+                    loadQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer();
+                if (index > 0) {
+                    index--;
+                    loadQuestion();
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="option"]:checked');
+                if (selected)
+                    answers[index] = parseInt(selected.value);
+            }
+
+            function updateProgress() {
+                const percent = Math.round((index / questions.length) * 100);
+                const bar = document.getElementById("progressBar");
+                bar.style.width = percent + "%";
+                bar.innerText = percent + "%";
+            }
+
+            function finishQuiz() {
+                score = answers.filter((a, i) => a === questions[i].correct).length;
+                const percent = Math.round((score / questions.length) * 100);
+                document.querySelector(".card-body").innerHTML = `
+                <h3 class="text-center">Resultado Final</h3>
+                <div class="alert alert-warning text-center mt-4">
+                    <p><strong>Acertos:</strong> ${score}</p>
+                    <p><strong>Erros:</strong> ${questions.length - score}</p>
+                    <p><strong>Percentagem:</strong> ${percent}%</p>
+                </div>
+            `;
+            }
+
+            function timer() {
+                if (time <= 0)
+                    return finishQuiz();
+                time--;
+                const min = String(Math.floor(time / 60)).padStart(2, "0");
+                const sec = String(time % 60).padStart(2, "0");
+                document.getElementById("timer").innerText = `${min}:${sec}`;
+            }
+
+            setInterval(timer, 1000);
+            loadQuestion();
+        </script>
+
+    </body>
+</html>

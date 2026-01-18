@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Conhecimentos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap e Ícones -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Seu CSS personalizado -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Estilo adicional para modo escuro -->
+  <style>
+    body.dark-mode {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+    .dark-mode .card {
+      background-color: #1f1f1f;
+      border-color: #333;
+    }
+    .mode-toggle {
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="light-mode">
+    
+<!-- Navbar moderna -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="bi bi-lightbulb-fill text-warning"></i> Quiz</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Mais</a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#ajuda">Ajuda</a></li>
+            <li><a class="dropdown-item" href="#termos">Termos de Uso</a></li>
+            <li><a class="dropdown-item" href="#privacidade">Política de Privacidade</a></li>
+          </ul>
+        </li>
+      </ul>
+      <span class="text-light me-3 mode-toggle" onclick="toggleDarkMode()">
+        <i class="bi bi-moon-stars-fill"></i>
+      </span>
+    </div>
+  </div>
+</nav>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="container flex-between">
+        <div class="logo">
+          <a href="#">Estude Connosco</a>
+        
+    </div>
+
+    <div class="header-bottom">
+      <div class="container flex-between">
+        
+        <nav class="nav">
+          <ul class="nav-list">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="leigeraldotrabalho.html" class="button-primary">Lei Geral do Trabalho</a></li>
+            <li><a href="gratis.html" class="button-primary">Primeira Sessão</a></li>
+            <li><a href="cat2.html" class="button-primary">Segunda Sessão</a></li>
+            <li><a href="cat1.html" class="button-primary">Terceira Sessão</a></li>
+            <li><a href="pautadeontologica.html" class="button-primary">Pauta Deontológica</a></li>
+            <li><a href="#"></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container flex-center">
+        <div class="hero-content">
+          <h1>SE PREPARE CONNOSCO.</h1>
+          <p>Videoaulas, questões e análise de desempenho em todos os planos para você ter resultados reais.</p>
+          <a href="#" class="button-primary">COMECE SEUS ESTUDOS</a>
+        </div>
+        <div class="hero-plans">
+          <p>PLANOS A PARTIR DE</p>
+          <p><span class="price">KZ 1500,<span class="cents">00</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentorias -->
+    <section class="mentorship-section">
+      <div class="container flex-between">
+        <div class="mentorship-text">
+          <h2>ESTUDE CONNOSCO</h2>
+        </div>
+        <div class="mentorship-image-text">
+          <img src="imgs/prov2.PNG" alt="Mentorias QConcursos">
+          <p>Tudo que você precisa para encurtar o caminho da aprovação está aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descubra -->
+    <section class="discover-section">
+      <div class="container">
+        <div class="discover-header flex-between">
+          <h2>Descubra o concurso certo para você</h2>
+          <a href="#" class="button-secondary">Estudar de graça</a>
+        </div>
+        <div class="tabs">
+          <button class="tab-button active">Em alta</button>
+          <button class="tab-button">Mais procurados</button>
+          <button class="tab-button">Na sua região</button>
+        </div>
+
+        <div class="contest-cards grid">
+          <div class="card card-federal-police">
+            <h3>PGR</h3>
+            <p>Salário inicial de até AKZ 78 mil. Prepare-se com os melhores materiais.</p>
+          </div>
+          <div class="card card-ibama">
+            <h3>ENAPP</h3>
+            <p>Salário inicial de até AKZ 78 mil. Estude com nossos recursos.</p>
+          </div>
+          <div class="card card-banco-brasil">
+            <h3>AGT</h3>
+            <p>Simulados, cursos e materiais completos para sua aprovação.</p>
+          </div>
+          <div class="card card-mpu">
+            <h3>MPU</h3>
+            <p>Simulados, cursos e materiais completos para sua aprovação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Sua Plataforma de Estude Connosco. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

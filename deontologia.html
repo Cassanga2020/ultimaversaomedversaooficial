@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Resumo Estruturado - Pauta Deontológica</title>
+
+<style>
+/* ===== VARIÁVEIS DE COR ===== */
+:root {
+  --gold: #d4af37;
+  --gold-dark: #b8962e;
+  --bg: #f4f4f9;
+  --card: #ffffff;
+  --text: #2c2c2c;
+  --border: #e0e0e0;
+}
+
+/* ===== MODO ESCURO AUTOMÁTICO ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #eaeaea;
+    --border: #333;
+  }
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  background: var(--card);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: var(--gold);
+  border-bottom: 4px solid var(--gold);
+  padding-bottom: 10px;
+  margin: 0;
+}
+
+/* ===== BOTÃO VOLTAR ===== */
+.btn-back {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-back:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+/* ===== SECÇÕES ===== */
+.capitulo {
+  margin-top: 35px;
+  border-left: 5px solid var(--gold);
+  padding-left: 20px;
+}
+
+.capitulo h2 {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+/* ===== PONTOS ===== */
+.ponto {
+  background: rgba(212,175,55,0.07);
+  margin: 12px 0;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.ponto b {
+  color: var(--gold-dark);
+}
+
+/* ===== RESUMO ===== */
+.resumo-box {
+  background: rgba(212,175,55,0.15);
+  padding: 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  border: 1px solid var(--gold);
+}
+
+/* ===== TAG ===== */
+.tag {
+  display: inline-block;
+  background: var(--gold);
+  color: #000;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Pauta Deontológica do Serviço Público</h1>
+  <button class="btn-back" onclick="history.back()">⬅ Voltar</button>
+</header>
+
+<div class="resumo-box">
+📑 Resumo Executivo: Esta pauta define a conduta ética obrigatória para todos os trabalhadores da Administração Pública de Angola.
+</div>
+
+<div class="capitulo">
+<h2>I - Âmbito, Conteúdo e Aplicação</h2>
+<div class="ponto">
+<span class="tag">Pontos 1 a 3</span><br>
+Aplica-se a <b>todos os trabalhadores</b> (incluindo chefias). Define deveres éticos e sociais sem anular regras específicas de cada instituição.
+</div>
+</div>
+
+<div class="capitulo">
+<h2>II - Valores Essenciais</h2>
+<div class="ponto"><b>4. Interesse Público:</b> Atuação focada exclusivamente no bem da coletividade.</div>
+<div class="ponto"><b>5. Legalidade:</b> Dever de conhecer e agir conforme as leis.</div>
+<div class="ponto"><b>6. Neutralidade:</b> Imparcialidade política, religiosa e económica.</div>
+<div class="ponto"><b>7. Integridade:</b> Transparência, lealdade e brio funcional.</div>
+<div class="ponto"><b>8. Competência:</b> Busca constante por mérito e eficiência técnica.</div>
+</div>
+
+<div class="capitulo">
+<h2>III - Deveres para com os Cidadãos</h2>
+<div class="ponto"><b>9. Qualidade:</b> Postura de bem servir com humanidade e rigor.</div>
+<div class="ponto"><b>10. Isenção:</b> Igualdade de tratamento e acesso para todos os cidadãos.</div>
+<div class="ponto"><b>11. Proporcionalidade:</b> Uso de meios adequados e céleres para os fins públicos.</div>
+<div class="ponto"><b>12. Cortesia:</b> Relação de civilidade e informações claras.</div>
+<div class="ponto"><b>13. Probidade:</b> Proibição absoluta de aceitar presentes, ofertas ou vantagens.</div>
+</div>
+
+<div class="capitulo">
+<h2>IV - Deveres para com a Administração</h2>
+<div class="ponto"><b>14. Serviço Público:</b> Prevalência do interesse geral.</div>
+<div class="ponto"><b>15. Dedicação:</b> Espírito de missão e hierarquia.</div>
+<div class="ponto"><b>16. Autoformação:</b> Atualização permanente.</div>
+<div class="ponto"><b>17. Reserva:</b> Sigilo profissional.</div>
+<div class="ponto"><b>18. Parcimónia:</b> Uso responsável dos bens públicos.</div>
+<div class="ponto"><b>19. Solidariedade:</b> Cooperação institucional.</div>
+</div>
+
+<div class="capitulo">
+<h2>V - Deveres para com os Órgãos de Soberania</h2>
+<div class="ponto"><b>20. Zelo:</b> Respeito à Constituição.</div>
+<div class="ponto"><b>21. Lealdade:</b> Cumprimento das ordens legítimas.</div>
+</div>
+
+</div>
+
+</body>
+</html>
